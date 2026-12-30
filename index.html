@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大星插件市场 · Daxing Plugins</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f6f0;--panel:#fffefa;--ink:#19261f;--muted:#51635b;--primary:#005540;--on:#fff;--rule:#d5dbd3}
+@media(prefers-color-scheme:dark){:root{--bg:#111916;--panel:#19231e;--ink:#f5f4ef;--muted:#b7c8be;--primary:#99e1be;--on:#0a3424;--rule:#37463f}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;margin:0}
+main{width:min(100% - 40px,1020px);margin:auto;padding-bottom:4rem}nav,footer,.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav,footer{padding:22px 0;border-bottom:1px solid var(--rule)}nav strong{margin-right:auto}
+header{padding:clamp(28px,6vw,70px) 0 32px}h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.04em;line-height:1.16;margin:10px 0}h2{margin-top:36px;font-size:22px}h3{margin:0}
+p,small,footer{color:var(--muted)}p{max-width:680px}a,button{font:inherit;color:var(--primary);font-weight:600;text-underline-offset:4px}
+button,.cta{padding:7px 14px;border-radius:10px;background:transparent;border:1px solid var(--rule);cursor:pointer}.cta{background:var(--primary);color:var(--on);text-decoration:none}
+article,aside{background:var(--panel);border:1px solid var(--rule);padding:22px;border-radius:16px}.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+footer{border-top:1px solid var(--rule);border-bottom:none;margin-top:38px;font-size:14px}.wide{grid-column:1/-1}
+</style>
+<main>
+<nav><strong>✦　Daxing Workbench</strong><a href="https://github.com/liulei0920a-eng/workbench-market" data-en="Contribute">插件投稿</a><button id="lang">English</button></nav>
+<header><small>Windows　/　macOS</small><h1 data-en="Plugin marketplace">插件市场</h1>
+<p data-en="Open the marketplace in Daxing Workbench and filter by Community. You can also download a signed catalog for offline import.">在大星工作台的插件市场中，按来源筛选「社区」。离线使用时，下载签名目录后在工作台中导入。</p>
+<div class="actions"><a class="cta" href="./catalog-v2.json" download data-en="Download signed catalog ↓">下载签名目录 ↓</a><a href="https://github.com/liulei0920a-eng/daxing-workbench" data-en="Get the desktop app">获取工作台</a></div></header>
+<h2 data-en="Community plugins">社区插件</h2><div id="list" class="cards" aria-live="polite"></div>
+<h2 data-en="Build a plugin">开发插件</h2><p data-en="Try these local examples in the Developer Center. Submit plugins with both Chinese and English instructions.">在开发者中心试用以下本地示例。提交插件时请附中英文使用说明。</p>
+<section class="cards">
+<article><h3 data-en="Profit estimator">商品毛利试算</h3><p data-en="Calculate unit profit after costs and fees.">扣除进货、包装、运费及平台费。</p><a href="https://github.com/liulei0920a-eng/workbench-market/blob/main/templates/profit.json">profit.json ↗</a></article>
+<article><h3 data-en="Stock alerts">库存预警</h3><p data-en="Calculate reorder quantities from a threshold.">根据安全库存计算建议补货数量。</p><a href="https://github.com/liulei0920a-eng/workbench-market/blob/main/templates/stock.json">stock.json ↗</a></article>
+<article><h3 data-en="Title checker">标题检查</h3><p data-en="Check title length and repeated words.">逐行检查标题长度、空格和重复词。</p><a href="https://github.com/liulei0920a-eng/workbench-market/blob/main/templates/title.json">title.json ↗</a></article>
+</section>
+<footer><a href="https://github.com/liulei0920a-eng/daxing-workbench/blob/main/docs/plugins.md">中文开发指南</a><a href="https://github.com/liulei0920a-eng/daxing-workbench/blob/main/docs/plugins.en.md">English guide</a><a href="./catalog.json" download data-en="Legacy catalog">旧版目录</a></footer>
+</main>
+<script>
+const toggle=document.querySelector('#lang'),list=document.querySelector('#list')
+const labels=[...document.querySelectorAll('[data-en]')].map(node=>[node,node.textContent])
+let english=navigator.language.startsWith('en'), catalog
+function render(){
+  document.documentElement.lang=english?'en':'zh-CN'
+  toggle.textContent=english?'简体中文':'English'
+  for(const [node,zh] of labels) node.textContent=english?node.dataset.en:zh
+  list.replaceChildren()
+  if(!catalog?.length){
+    const card=document.createElement('aside')
+    card.textContent=catalog===undefined?'…':catalog===null?(english?'Catalog unavailable. Try again later.':'目录暂时不可用，请稍后重试。'):(english?'No community plugins listed yet. Try a template below.':'暂时没有在架社区插件，可以先试用下方模板。')
+    list.append(card)
+  }else for(const item of catalog){
+    const card=document.createElement('article'),title=document.createElement('h3'),summary=document.createElement('p')
+    title.textContent=item.name+' · v'+item.version
+    summary.textContent=item.description
+    card.append(title,summary);list.append(card)
+  }
+}
+toggle.onclick=()=>{english=!english;render()}
+render()
+fetch('./catalog-v2.json').then(r=>r.json()).then(doc=>{
+  const bytes=Uint8Array.from(atob(doc.payload),c=>c.charCodeAt(0))
+  catalog=JSON.parse(new TextDecoder().decode(bytes)).packages
+  render()
+}).catch(()=>{catalog=null;render()})
+</script>
+</html>

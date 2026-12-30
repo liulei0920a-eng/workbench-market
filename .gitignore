@@ -1,0 +1,6 @@
+dist/
+__pycache__/
+*.key
+*.pem
+.env
+.DS_Store

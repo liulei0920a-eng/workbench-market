@@ -1,0 +1,12 @@
+{
+  "id": "mytools.title-28",
+  "name": "28 字标题检查 / Title check",
+  "version": "1.0.0",
+  "author": "我的工作台",
+  "category": "商品",
+  "description": "检查标题长度、重复词和连续空格。 Check title length, repeated words and extra spaces.",
+  "api": 1,
+  "action": "text.check",
+  "permission": "text.input",
+  "limit": 28
+}

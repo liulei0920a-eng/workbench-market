@@ -1,0 +1,33 @@
+name: Check community submission
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proposed
+          persist-credentials: false
+      - name: Use the verifier from the base commit
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -eu
+          python3 -I - <<'PY'
+          import subprocess
+          def files(tree):
+              listing = subprocess.check_output(['git','-C',tree,'ls-files','-s','-z'])
+              return {row.split(b'\t',1)[1]:row for row in listing.split(b'\0') if row}
+          old, new = files('trusted'), files('proposed')
+          changed = [p for p in old.keys() | new.keys() if old.get(p)!=new.get(p)]
+          if not changed or any(not p.startswith(b'community/') or not new.get(p,b'').startswith(b'100644 ') for p in changed):
+              raise SystemExit('Only ordinary community package files are allowed in a plugin PR.')
+          PY
+          python3 -I trusted/registry.py preview --root proposed --base trusted --author "$PR_AUTHOR"

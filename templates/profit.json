@@ -1,0 +1,102 @@
+{
+  "id": "mytools.profit",
+  "name": "商品毛利试算 / Profit",
+  "version": "1.0.0",
+  "author": "我的工作台",
+  "category": "商品",
+  "description": "从售价扣除进货、包装、运费和平台费用，试算每件利润与利润率。 Estimate unit profit and margin after purchase, packing, shipping and fees.",
+  "api": 2,
+  "action": "form.calculate",
+  "permission": "form.input",
+  "limit": 0,
+  "form": {
+    "fields": [
+      {
+        "key": "product",
+        "label": "商品 / Product",
+        "type": "text",
+        "value": "示例 / Sample"
+      },
+      {
+        "key": "price",
+        "label": "售价 / Price (CNY)",
+        "type": "money",
+        "value": "100"
+      },
+      {
+        "key": "cost",
+        "label": "进价 / Cost (CNY)",
+        "type": "money",
+        "value": "60"
+      },
+      {
+        "key": "packing",
+        "label": "包装 / Packaging",
+        "type": "money",
+        "value": "2"
+      },
+      {
+        "key": "shipping",
+        "label": "运费 / Shipping",
+        "type": "money",
+        "value": "8"
+      },
+      {
+        "key": "rate",
+        "label": "费率 / Fee (%)",
+        "type": "percent",
+        "value": "5"
+      }
+    ],
+    "steps": [
+      {
+        "key": "base",
+        "op": "add",
+        "left": "cost",
+        "right": "packing"
+      },
+      {
+        "key": "total",
+        "op": "add",
+        "left": "base",
+        "right": "shipping"
+      },
+      {
+        "key": "fee",
+        "op": "mul",
+        "left": "price",
+        "right": "rate",
+        "label": "平台费 / Fee",
+        "unit": " 元"
+      },
+      {
+        "key": "net",
+        "op": "sub",
+        "left": "price",
+        "right": "total"
+      },
+      {
+        "key": "profit",
+        "op": "sub",
+        "left": "net",
+        "right": "fee",
+        "label": "预估利润 / Profit",
+        "unit": " 元"
+      },
+      {
+        "key": "ratio",
+        "op": "div",
+        "left": "profit",
+        "right": "price"
+      },
+      {
+        "key": "margin",
+        "op": "mul",
+        "left": "ratio",
+        "right": "100",
+        "label": "利润率 / Margin",
+        "unit": "%"
+      }
+    ]
+  }
+}
