@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "我的工作台",
   "category": "商品",
-  "description": "从售价扣除进货、包装、运费和平台费用，试算每件利润与利润率。 Estimate unit profit and margin after purchase, packing, shipping and fees.",
+  "description": "从售价扣除进货、包装、运费和平台费用，试算每件利润与利润率。 Estimate unit profit and margin after costs and fees.",
   "api": 2,
   "action": "form.calculate",
   "permission": "form.input",
@@ -19,25 +19,25 @@
       },
       {
         "key": "price",
-        "label": "售价 / Price (CNY)",
+        "label": "售价 ¥ / Price",
         "type": "money",
         "value": "100"
       },
       {
         "key": "cost",
-        "label": "进价 / Cost (CNY)",
+        "label": "进价 ¥ / Cost",
         "type": "money",
         "value": "60"
       },
       {
         "key": "packing",
-        "label": "包装 / Packaging",
+        "label": "包装 / Packing",
         "type": "money",
         "value": "2"
       },
       {
         "key": "shipping",
-        "label": "运费 / Shipping",
+        "label": "运费 / Freight",
         "type": "money",
         "value": "8"
       },

@@ -255,7 +255,7 @@ def main():
     elif args.cmd=="audit":
         audit(args.out)
     elif args.cmd=="new":
-        p=dict(id=args.id, name="标题检查 / Title check", version="1.0.0", author="示例作者", category="商品",
+        p=dict(id=args.id, name="标题 / Title check", version="1.0.0", author="示例作者", category="商品",
                description="按行检查标题长度。 Checks the length of each title.",api=1,action="text.check",permission="text.input",limit=60)
         validate(p)
         with (args.root/"community"/(args.id+".json")).open("x",encoding="utf-8") as f:

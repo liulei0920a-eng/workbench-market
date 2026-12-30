@@ -1,6 +1,6 @@
 {
   "id": "mytools.stock",
-  "name": "库存预警 / Stock alert",
+  "name": "库存 / Stock alert",
   "version": "1.0.0",
   "author": "我的工作台",
   "category": "商品",
@@ -13,24 +13,24 @@
     "fields": [
       {
         "key": "stock",
-        "label": "可用库存 / In stock",
+        "label": "库存 / Stock",
         "type": "number",
         "value": "8"
       },
       {
         "key": "min",
-        "label": "安全库存 / Safety stock",
+        "label": "安全库存 / Min",
         "type": "number",
         "value": "12"
       },
       {
         "key": "policy",
-        "label": "补货策略 / Policy",
+        "label": "策略 / Policy",
         "type": "select",
-        "value": "补至安全线 / Safety level",
+        "value": "安全线 / Min",
         "choices": [
-          "补至安全线 / Safety level",
-          "补至双倍安全线 / Double"
+          "安全线 / Min",
+          "双倍 / Double"
         ]
       }
     ],
@@ -40,7 +40,7 @@
         "op": "lt",
         "left": "stock",
         "right": "min",
-        "label": "低于安全线 / Low (1 = yes)"
+        "label": "低库存 / Low (1=是)"
       },
       {
         "key": "target",
